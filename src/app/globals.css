@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * Dark navy/graphite base, a single cyan accent used sparingly, and amber
+ * reserved exclusively for content that still needs confirmation.
+ */
+@theme {
+  --color-bg: #070b14;
+  --color-surface: #0c1322;
+  --color-surface-2: #111a2d;
+  --color-line: #1b2640;
+  --color-line-strong: #2a3858;
+
+  --color-fg: #e8edf5;
+  --color-body: #c6d0de;
+  --color-muted: #a7b3c6;
+  --color-subtle: #8593aa;
+
+  --color-accent: #5fd6ea;
+  --color-accent-strong: #8be4f2;
+  --color-accent-blue: #7ea6ff;
+
+  --color-pending: #f1b84b;
+  --color-pending-bg: #1d1709;
+  --color-pending-line: #5a4517;
+
+  --container-page: 72rem;
+  --container-prose: 44rem;
+
+  --tracking-display: -0.035em;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 32%, transparent);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Anchor targets clear the sticky header. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-line);
+    background-color: color-mix(in oklab, var(--color-surface-2) 70%, transparent);
+    padding: 0.125rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.25rem;
+    color: var(--color-muted);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

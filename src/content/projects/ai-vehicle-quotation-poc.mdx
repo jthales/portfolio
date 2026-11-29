@@ -1,0 +1,47 @@
+## Overview
+
+A proof of concept for **Unidas**, built around one question: what does car rental quotation look like when the customer is already in a conversation with an AI assistant? I built an integration based on the Model Context Protocol so people can get a rental quote directly inside ChatGPT — and then continue to the Unidas site to book.
+
+<Callout title="Simulated data" tone="info">
+  This proof of concept used simulated data to validate the experience. It never returned real production prices or availability.
+</Callout>
+
+## How it works
+
+1. The customer asks for a car in ChatGPT.
+2. If the starting details are missing — date, time and location — the MCP server asks for them.
+3. With those details, the MCP server runs the quotation.
+4. An interface built with **Next.js** shows the available car groups and their prices inside the chat, the same way step 2 of the booking flow on the Unidas site does.
+5. When the customer picks a group, they are redirected to the Unidas site with that quote and vehicle already selected.
+
+## Architecture
+
+<FlowDiagram
+  title="From a ChatGPT conversation to the Unidas site"
+  description="In ChatGPT, the MCP server collects date, time and location when they are missing and runs the quotation on simulated data. A Next.js interface shows the available car groups and prices in the chat, and choosing one opens the Unidas site with the quote and vehicle preselected."
+  lanes={[
+    {
+      label: "ChatGPT",
+      nodes: [{ label: "Conversation", detail: "Asks for date, time and location if missing" }],
+    },
+    {
+      label: "MCP server",
+      nodes: [
+        { label: "Quotation", detail: "Node.js · TypeScript", tone: "accent" },
+        { label: "Simulated data", detail: "Not production prices", tone: "muted" },
+      ],
+    },
+    {
+      label: "In-chat interface",
+      nodes: [{ label: "Car groups and prices", detail: "Next.js", tone: "accent" }],
+    },
+    {
+      label: "Unidas site",
+      nodes: [{ label: "Booking continues", detail: "Quote and vehicle preselected" }],
+    },
+  ]}
+/>
+
+## What it validated
+
+The proof of concept validated how ChatGPT works as a channel for this kind of experience — and how Unidas could widen its visibility by being present on AI platforms through integrations like this one.

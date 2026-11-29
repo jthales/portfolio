@@ -1,0 +1,46 @@
+## Overview
+
+Unidas' rental branches identify their cars — and run inventories — with QR codes. I built an application, end to end, that generates those QR codes in bulk, already in the format and sizes the print shops need, so every car is registered correctly.
+
+## The challenge
+
+A branch typically has 100 to 200 cars. Each one needs a QR code that identifies it, printed in the right format and size, and registered to the right car — and nobody should have to create them one by one.
+
+## How it works
+
+- A branch generates a batch of QR codes: up to 500 at a time, usually 100 to 200 — one for each car at the branch.
+- The codes come out in the format and sizes needed to send to the print shops.
+- Each code is registered to the right car, and is then used to identify the car and to run inventories.
+
+## Architecture
+
+<FlowDiagram
+  title="Bulk QR code generation"
+  description="Branch staff request a batch in an Angular interface; a .NET backend generates print-ready QR codes, registers each one to its car and stores the data in SQL Server."
+  lanes={[
+    {
+      label: "Branch",
+      nodes: [{ label: "Web interface", detail: "Angular", tone: "accent" }],
+    },
+    {
+      label: "Backend",
+      nodes: [{ label: "Batch generation", detail: ".NET", tone: "accent" }],
+    },
+    {
+      label: "Data",
+      nodes: [{ label: "SQL Server" }],
+    },
+    {
+      label: "Output",
+      nodes: [{ label: "Print-ready QR codes", detail: "Sent to print shops" }],
+    },
+  ]}
+/>
+
+The stack: **Angular** on the frontend, **.NET** on the backend and **SQL Server** for the data.
+
+## Results & impact
+
+- Up to **500 print-ready QR codes per batch** — typically 100 to 200 per branch, one per car.
+- Codes in the exact format and sizes the print shops need, registered to the right car.
+- QR codes used across the branches to identify cars and to run inventories.

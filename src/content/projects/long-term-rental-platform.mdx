@@ -1,0 +1,53 @@
+## Overview
+
+**Unidas Livre** is Unidas' long-term rental service: customers rent a car on a contract, usually for a long period, instead of booking a few days. I worked on both sides of that service — the **customer portal** and the **back-office** — which together form one integrated sales and back-office platform.
+
+## The challenge
+
+Long-term rental is contract-based: the customer commits to a car for a long period rather than a short booking. So the platform has to cover the whole life of a contract — from choosing a car and a plan, through credit analysis and signature, to the requests that come up while the customer has the car.
+
+## The contract, end to end
+
+<FlowDiagram
+  title="A long-term rental contract, from quote to service requests"
+  description="On the customer portal, customers choose a car and a plan, get quotes and sign up. In the back-office, the contract is started and credit is analyzed. Back on the portal, customers sign and track their contract, and later request vehicle swaps or open scheduled maintenance tickets."
+  lanes={[
+    {
+      label: "Portal: choose",
+      nodes: [{ label: "Car and plan" }, { label: "Quote" }, { label: "Sign-up" }],
+    },
+    {
+      label: "Back-office",
+      nodes: [
+        { label: "Contract start", tone: "accent" },
+        { label: "Credit analysis", tone: "accent" },
+      ],
+    },
+    {
+      label: "Portal: sign",
+      nodes: [{ label: "Signature" }, { label: "Contract tracking" }],
+    },
+    {
+      label: "Portal: service",
+      nodes: [{ label: "Vehicle swap request" }, { label: "Scheduled maintenance" }],
+    },
+  ]}
+/>
+
+On the **customer portal**, customers:
+
+- choose a car and a plan, and get quotes;
+- sign up;
+- sign the contract and track its progress;
+- while they have the car, request a vehicle swap if there is a problem, and open tickets for scheduled maintenance.
+
+In the **back-office**, operations teams start contracts and run the credit analysis.
+
+## My role
+
+I was the frontend engineer in a lean team of four developers, working in Angular on both the customer portal and the back-office, with .NET on the backend.
+
+## Results & impact
+
+- The whole life of a long-term rental contract — quote, sign-up, credit analysis, signature, tracking and service requests — in one integrated platform.
+- Delivered by a lean team of four developers.

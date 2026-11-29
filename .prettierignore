@@ -1,0 +1,10 @@
+.next
+node_modules
+package-lock.json
+playwright-report
+test-results
+screenshots
+private
+*.mdx
+AGENTS.md
+.claude

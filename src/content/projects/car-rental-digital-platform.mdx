@@ -1,0 +1,92 @@
+## Overview
+
+I worked on the main web portal and the mobile app of **Unidas**, one of Brazil's car rental companies: the complete vehicle rental flow, the self-service journeys around it — extending a rental contract, reporting and paying traffic fines — and the login, built on single sign-on with OAuth 2.0 and OpenID Connect. The portal runs on Angular with .NET on the backend; the apps are native.
+
+Across the site and the app, reservations average around **60,000 a month**.
+
+## The challenge
+
+Before the self-service journeys, extending a contract or dealing with a traffic fine meant contacting the call center.
+
+Renting online also has to cover everything a rental really involves: a store, dates and times, a vehicle, protections and accessories — and a customer account with a credit card, which brings PCI requirements with it.
+
+## The rental flow
+
+<FlowDiagram
+  title="The online rental flow"
+  description="Customers choose a store, dates and times; then a vehicle, protections and accessories; create an account and register a credit card, in a flow that went through PCI certification; and confirm the reservation."
+  lanes={[
+    {
+      label: "Search",
+      nodes: [{ label: "Store" }, { label: "Dates and times" }],
+    },
+    {
+      label: "Choose",
+      nodes: [{ label: "Vehicle" }, { label: "Protections and accessories" }],
+    },
+    {
+      label: "Customer",
+      nodes: [{ label: "Account" }, { label: "Credit card", detail: "PCI certification", tone: "accent" }],
+    },
+    {
+      label: "Book",
+      nodes: [{ label: "Reservation", tone: "accent" }],
+    },
+  ]}
+/>
+
+The main steps: choosing the store, dates and times; the vehicle; protections and accessories; creating an account; registering a credit card — a flow that went through PCI certification — and confirming the reservation. Around the rental, the platform offers self-service: extending a contract and reporting and paying traffic fines online.
+
+## The hardest part: card registration and PCI
+
+Registering credit cards was the hardest part of the flow. To pass PCI certification, we had to build in numerous precautions and follow several standards.
+
+I documented the whole process, and the architecture it led to, so that anyone joining the team later who needs to change it has everything in hand about how it works today.
+
+<KeyDecision title="Document the PCI process and architecture for the next person">
+  Certification required numerous precautions and several standards. Writing down the process and the resulting architecture gives future team members what they need to make changes without having been there.
+</KeyDecision>
+
+## Single sign-on
+
+We built the layout of the single sign-on — the login screens — and I supported its integration with both platforms: the web portal and the native apps. On the portal, I integrated login in Angular, using **OAuth 2.0 and OpenID Connect**.
+
+The SSO also has an admin side: administrators configure it, and admin profiles let the customer service team fix the registrations of users who run into problems.
+
+<FlowDiagram
+  title="Portal, app and single sign-on"
+  description="The Angular web portal and the native mobile apps sign customers in through a shared single sign-on based on OAuth 2.0 and OpenID Connect, which customer service can also use through admin profiles. Both channels rely on .NET backend services."
+  lanes={[
+    {
+      label: "Channels",
+      nodes: [
+        { label: "Web portal", detail: "Angular" },
+        { label: "Mobile apps", detail: "Native" },
+      ],
+    },
+    {
+      label: "Identity",
+      nodes: [
+        { label: "Single sign-on", detail: "OAuth 2.0 · OpenID Connect", tone: "accent" },
+        { label: "Admin profiles", detail: "Used by customer service" },
+      ],
+    },
+    {
+      label: "Backend",
+      nodes: [{ label: ".NET services" }],
+    },
+  ]}
+/>
+
+## Delivery
+
+The portal's CI/CD ran on Azure Pipelines. At first, the pipelines published to Azure Web Apps; later, we modernized them to deploy on AKS.
+
+## Results & impact
+
+- Around **60,000 reservations a month** across the site and the app — about 2,000 a day (approximate average).
+- Customers rent a vehicle end to end online — from choosing a store to a confirmed reservation — on the web and in the app.
+- Contracts are extended, and traffic fines reported and paid, online.
+- One login for the site and the app, with admin profiles that let customer service fix user registrations.
+- Routine requests moved from the call center to online channels.
+- The PCI process and card architecture documented for whoever changes it next.

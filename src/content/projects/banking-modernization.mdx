@@ -1,0 +1,90 @@
+## Overview
+
+This project modernized how Itaú customers invest in funds. We rebuilt the complete fund **subscription and redemption** journeys for the Itaú app, reused the same journeys in **íon**, Itaú's dedicated investment app, and modernized fund subscription and redemption on **Bankline**, the bank's internet banking.
+
+The legacy journeys ran on Java and JSP. We moved them to Angular on the frontend — delivered as web views and built on IDS, Itaú's design system — and to .NET services on AWS. Measured in Datadog, p95 response times dropped by **40–60%** compared with the legacy implementations.
+
+## The challenge
+
+Fund subscription and redemption ran on legacy Java and JSP code, and the same capability had to reach three channels: the Itaú app, the íon investment app and Bankline internet banking. The platforms around it operate at millions of transactions a day, so changes have to be safe to roll out.
+
+The legacy journeys also carried pieces and validations that no longer made sense.
+
+## Before the rebuild
+
+For a while, we kept the legacy Java and JSP journeys running and shipped improvements to them. When the time came to modernize, we started by reverse-engineering them.
+
+<KeyDecision title="Reverse-engineer the legacy journeys before rebuilding them">
+  Understanding exactly what the Java and JSP journeys did let us modernize them the best way — and fit the new journeys to the architecture used on mobile.
+</KeyDecision>
+
+## Architecture
+
+<FlowDiagram
+  title="Fund journeys, from the mainframe to three channels"
+  description="The Itaú app, íon and Bankline use the same Angular fund journeys, built on Itaú's design system. The journeys call .NET services on AWS, which consume the mainframe product system and keep operation data in DynamoDB until it expires."
+  lanes={[
+    {
+      label: "Channels",
+      nodes: [
+        { label: "Itaú app", detail: "Web view" },
+        { label: "íon", detail: "Same journeys" },
+        { label: "Bankline", detail: "Internet banking" },
+      ],
+    },
+    {
+      label: "Fund journeys",
+      nodes: [
+        { label: "Subscription", detail: "Angular · IDS", tone: "accent" },
+        { label: "Redemption", detail: "Angular · IDS", tone: "accent" },
+      ],
+    },
+    {
+      label: "Services on AWS",
+      nodes: [
+        { label: ".NET services", detail: "ECS and EKS" },
+        { label: "DynamoDB", detail: "Operation data, expires" },
+      ],
+    },
+    {
+      label: "Product system",
+      nodes: [{ label: "Mainframe" }],
+    },
+  ]}
+/>
+
+## Built once, shipped twice
+
+The subscription and redemption journeys built for the Itaú app were reused in íon, the bank's dedicated investment app, instead of being built a second time for another product.
+
+The reuse relied on **IDS**, Itaú's design system: the same Angular web views, built with IDS components, ran in both apps.
+
+## My role
+
+I was one of the engineers on a team whose size varied — on average four developers, plus a tech lead, a product manager and a scrum master. I worked across the stack, on the Angular journeys and the .NET services behind them, and took part in the architecture decisions: how the solution would be put together, from consuming the mainframe product system to the customer-facing frontend.
+
+I also helped create the architecture blueprints we added to the documentation at the start of every initiative, so each piece was documented in detail: how each application communicates, and with whom. I drew them with draw.io, Excalidraw and Mermaid.
+
+## Technical approach
+
+The improvement came from modernizing both the journeys and the technology behind them:
+
+- **Leaner journeys** — the journeys were modernized, and pieces and validations that no longer made sense were removed.
+- **A new stack** — legacy Java and JSP replaced by Angular web views on IDS and .NET services.
+- **Delivery on AWS** — services deployed with Harness to AWS, on both ECS and EKS.
+- **Short-lived operation data** — operation data is stored in DynamoDB with a time to live, so it stays for a while and then expires automatically.
+
+## Measuring the result
+
+Response times were tracked with monitoring in Datadog, comparing the **p95** of the same services before and after the modernization. The new journeys came in **40–60% lower**.
+
+## Results & impact
+
+- **40–60% lower p95 response times** than the legacy implementations, measured in Datadog.
+- Complete subscription and redemption journeys delivered in the Itaú app and reused in íon.
+- Fund subscription and redemption modernized on Bankline internet banking.
+- Architecture blueprints for every initiative, documenting how and with whom each application communicates.
+
+## Lessons learned
+
+Understand the legacy before you replace it. Reverse-engineering the Java and JSP journeys showed us what they really did — and what no longer made sense and could simply go. And measure the result the same way on both sides: the same services, the same percentile.

@@ -1,0 +1,126 @@
+## Overview
+
+This project started as a microcredit app built for **Santander** in Brazil: an internal tablet app that Santander's agents take into the field to serve micro-entrepreneurs — from registering the application to having the customer sign the proposal on the spot. It was distributed only through Santander's internal app store, so there is no public listing to link to. I led its frontend architecture and implementation.
+
+Santander then expanded it across Latin America, and we turned it into a **modular, multi-language application** for its operations in **Brazil, Argentina, Peru and Colombia**. The project was later presented at Santander's headquarters in Spain as a success story.
+
+## The challenge
+
+Microcredit agents work face to face with micro-entrepreneurs, out in the field. They needed one tool to take a customer from registration to a signed proposal, on a tablet, wherever that customer was.
+
+Later, a second problem: the same application had to work for Santander in several countries.
+
+## In the field, on one tablet
+
+<FlowDiagram
+  title="From registration to signature, on one tablet"
+  description="In the field, the agent registers the application, runs a quick risk-based credit analysis to see what this customer is eligible for, simulates the credit, sends the formalization proposal and has the customer sign it on the tablet."
+  lanes={[
+    {
+      label: "Register",
+      nodes: [{ label: "Application" }],
+    },
+    {
+      label: "Assess",
+      nodes: [{ label: "Quick credit analysis", detail: "Risk-based eligibility", tone: "accent" }],
+    },
+    {
+      label: "Offer",
+      nodes: [{ label: "Simulation" }, { label: "Formalization proposal" }],
+    },
+    {
+      label: "Close",
+      nodes: [{ label: "Signature", detail: "On the tablet", tone: "accent" }],
+    },
+  ]}
+/>
+
+Before anything is simulated, a quick credit analysis looks at the customer's risk to show what that specific customer is eligible for. Once the proposal is sent, the customer signs it right on the agent's tablet.
+
+## Phase 1 — A microcredit app for Brazil
+
+I led the frontend architecture and the implementation of the first version, with a frontend team of about three developers: a **React** web app in JavaScript, packaged with **Capacitor** and distributed to the agents' tablets through Santander's internal app store.
+
+## Phase 2 — Scaling to Latin America
+
+When Santander decided to take the project across Latin America, the application became modular and multi-language, so one app could serve Brazil, Argentina, Peru and Colombia. Two decisions made that work: micro-frontends, so several small teams could build in parallel, and configuration per country.
+
+The frontend team grew to about eight developers at the start of this phase, then settled at three to four through the production launch. Most of us were in Brazil, with colleagues from Argentina and Peru on the same team.
+
+## Micro-frontends for team autonomy
+
+With a large team at the start of the expansion, we split the work to make it easier and to give teams autonomy. We created a shell with **single-spa** and divided the app into micro-frontends, so a team of two developers could build a complete feature on its own — for example, one team on registration, another on login, another on simulations.
+
+<FlowDiagram
+  title="Micro-frontends in a single-spa shell"
+  description="A single-spa shell loads the app's micro-frontends. Each one is a complete feature — such as registration, login or simulation — built by its own team of two developers."
+  lanes={[
+    {
+      label: "Shell",
+      nodes: [{ label: "single-spa", detail: "Loads the micro-frontends", tone: "accent" }],
+    },
+    {
+      label: "Micro-frontends (examples)",
+      nodes: [
+        { label: "Registration", detail: "Team of two" },
+        { label: "Login", detail: "Team of two" },
+        { label: "Simulation", detail: "Team of two" },
+      ],
+    },
+  ]}
+/>
+
+<KeyDecision title="Split the app into micro-frontends inside a single-spa shell">
+  With large teams at the start of the expansion, separating the app by feature gave teams of two developers the autonomy to build a complete feature on their own.
+</KeyDecision>
+
+## One codebase, configured per country
+
+The answer to "how does one app work in four countries" was configuration, not separate code:
+
+- **i18n** — every text in the app goes through internationalization, and each country's language is preset by its deployment.
+- **A validation library** — we built a library of validations parameterized by country, so each deployment validates the right documents: CPF and CNPJ in Brazil, RUC in Peru, and so on.
+- **Currency** — set the same way, by the country of the deployment.
+
+<FlowDiagram
+  title="One codebase, configured per country"
+  description="A single React codebase, with i18n and a parameterized validation library, is published to every country. Each country's deployment presets its language, its document validations and its currency."
+  lanes={[
+    {
+      label: "One codebase",
+      nodes: [
+        { label: "React app", detail: "i18n", tone: "accent" },
+        { label: "Validation library", detail: "Parameterized by country", tone: "accent" },
+      ],
+    },
+    {
+      label: "Deployment per country",
+      nodes: [{ label: "Brazil" }, { label: "Argentina" }, { label: "Peru" }, { label: "Colombia" }],
+    },
+    {
+      label: "Preset by the deployment",
+      nodes: [
+        { label: "Language" },
+        { label: "Document validation", detail: "e.g. CPF/CNPJ, RUC" },
+        { label: "Currency" },
+      ],
+    },
+  ]}
+/>
+
+<KeyDecision title="Publish one app everywhere and let each country's deployment configure it">
+  Every country received the same application. What differed — language, document validation and currency — was preset by the deployment of each country, through i18n and the parameterized validation library.
+</KeyDecision>
+
+## Results & impact
+
+- Agents take a micro-entrepreneur from registration to a signed proposal on a tablet, in the field.
+- One modular, multi-language application for Santander in four countries, each with its own language, document validation and currency from the same codebase.
+- In Brazil, around **100 proposals sent and 30–40 new contracts opened a day** — roughly 2,000 proposals and 600–800 contracts a month.
+- Presented at Santander's headquarters in Spain as a success story.
+
+## Lessons learned
+
+Treat what changes between countries as configuration, not code. Because language, document validation and currency came from each country's deployment, the same app could be published everywhere.
+
+I wrote about when micro-frontends pay off — and when they don't — in [Micro-frontends in Angular: When They Help (and When They Don’t)](https://medium.com/@thaleshenriquesillva/micro-frontends-in-angular-when-they-help-and-when-they-dont-7a532f8ad8be).

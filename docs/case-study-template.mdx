@@ -1,0 +1,64 @@
+{/*
+  Case study template.
+
+  1. Copy this file to src/content/projects/<slug>.mdx
+  2. Add the matching entry in src/content/projects/index.ts (status: "draft")
+  3. Write only what actually happened. Anything unknown becomes a <Pending>
+     question; anything not yet approved for publication goes in <Confirm>.
+  4. Set status to "published" only when no <Pending> or <Confirm> remains
+     (a test enforces this).
+
+  Rules: no employer names, no dates, no client names unless approved,
+  no proprietary code or screenshots of restricted systems.
+
+  Every section is optional — remove the ones that don't apply.
+*/}
+
+## Overview
+
+One or two paragraphs: what the product is, who uses it, and the outcome in one sentence.
+
+## The challenge
+
+What needed solving and why it was hard. Constraints: scale, legacy, regulation, deadlines, team setup.
+
+<Pending>Example of an open question for the author.</Pending>
+
+## My role
+
+What I personally owned and decided — distinct from what the team did.
+
+## Architecture
+
+<FlowDiagram
+  title="Short diagram title"
+  description="One sentence that explains the flow in plain language."
+  lanes={[
+    { label: "Client", nodes: [{ label: "Web app", detail: "Angular" }] },
+    { label: "Services", nodes: [{ label: "API", detail: ".NET", tone: "accent" }] },
+    { label: "Data", nodes: [{ label: "Database", detail: "To confirm", pending: true }] },
+  ]}
+/>
+
+## Key decisions
+
+<KeyDecision title="State the decision as a sentence" tradeoff="What it cost, or what was given up.">
+  Why it was the right call in this context.
+</KeyDecision>
+
+## Challenges & trade-offs
+
+The hardest problem, and how it was handled.
+
+## Results & impact
+
+- A measurable result, with how it was measured. Wrap unapproved figures: <Confirm note="Approved?">40% faster</Confirm>.
+- A qualitative outcome.
+
+<Callout title="A note worth highlighting">
+  For example: this was a proof of concept using simulated data.
+</Callout>
+
+## Lessons learned
+
+What I would do again, and what I would do differently.

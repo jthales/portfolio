@@ -1,0 +1,59 @@
+## Overview
+
+This project modernized Santander's ATM software, used across its ATM network in Brazil. The legacy software was written in **COBOL**: with the support of a dedicated reverse-engineering team, we reverse-engineered it and rewrote it — the integration layer on **IBM Integration Bus (IIB)** with Java, and a new customer interface in **Angular**.
+
+## The challenge
+
+The modernization had three goals:
+
+- **Connect and modernize** how customers use the ATM.
+- **Reduce the need for a physical card**, so customers could complete transactions with their fingerprint or the token from the Santander app.
+- **A much more modern and intuitive interface** at the machine.
+
+And before any of it could be rewritten, the existing ATM software — legacy COBOL — had to be fully understood.
+
+## Reverse-engineering the existing ATMs
+
+We started by reverse-engineering the legacy COBOL software, supported by a dedicated reverse-engineering team. Then we rewrote it on a new stack: integrations on IBM Integration Bus with Java, and the customer-facing interface in Angular.
+
+<FlowDiagram
+  title="The rewritten ATM stack"
+  description="The legacy COBOL software was replaced. At the ATM, customers use a new Angular interface and can authenticate with their fingerprint or the app token instead of a card. The interface talks to the bank's systems through IBM Integration Bus, with Java."
+  lanes={[
+    {
+      label: "Legacy",
+      nodes: [{ label: "COBOL", detail: "Reverse-engineered, then replaced", tone: "muted" }],
+    },
+    {
+      label: "ATM",
+      nodes: [
+        { label: "Customer interface", detail: "Angular", tone: "accent" },
+        { label: "Authentication", detail: "Fingerprint or app token" },
+      ],
+    },
+    {
+      label: "Integration",
+      nodes: [{ label: "IBM Integration Bus", detail: "Java", tone: "accent" }],
+    },
+    {
+      label: "Bank",
+      nodes: [{ label: "Santander's systems", tone: "muted" }],
+    },
+  ]}
+/>
+
+## Beyond the card
+
+With the new software, the physical card is no longer the only way in: customers can authenticate with their **fingerprint** or with the **token from the Santander app**.
+
+## My role
+
+I worked mainly on the Angular frontend, and also on the integrations with IBM Integration Bus, in a large team of about ten developers.
+
+## Results & impact
+
+- **Rolled out to all of Santander's ATMs in Brazil** — thousands of machines.
+- A good performance gain over the previous software.
+- Less maintenance on the machines.
+- Transactions with a fingerprint or the app token, reducing the need for a physical card.
+- A much more modern, intuitive interface.
