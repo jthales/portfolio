@@ -3,6 +3,8 @@
 A project-based portfolio for a Senior Software Engineer: case studies, expertise and writing, built with
 Next.js, React, TypeScript, Tailwind CSS and MDX. Fully static, no backend.
 
+**Live:** https://thales-silva-portfolio.vercel.app
+
 ## Getting started
 
 ```bash
