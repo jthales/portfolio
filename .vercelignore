@@ -1,0 +1,9 @@
+# Never upload private or local-only material, even from a manual `vercel deploy`.
+/private
+/*.pdf
+/screenshots
+/.claude
+/test-results
+/playwright-report
+.env*
+!.env.example
